@@ -2,720 +2,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chai Culture | The Art of Royal Chai</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --black: #100f0d;
-      --brown: #211811;
-      --gold: #c8a66a;
-      --ivory: #f4efe5;
-      --muted: #aaa096;
-      --line: rgba(200,166,106,.25);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--ivory);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .announcement {
-      text-align: center;
-      padding: 9px;
-      background: var(--gold);
-      color: var(--black);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(16,15,13,.94);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .navbar {
-      max-width: 1250px;
-      margin: auto;
-      padding: 20px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      letter-spacing: 2px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #ddd5c9;
-      transition: color .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      color: var(--gold);
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 690px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(16,15,13,.98) 0%, rgba(16,15,13,.84) 48%, rgba(16,15,13,.18) 100%),
-        url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85') center/cover;
-    }
-
-    .hero-content {
-      max-width: 1250px;
-      width: 100%;
-      margin: auto;
-      padding: 100px 8%;
-      position: relative;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 5px;
-      font-size: 10px;
-      text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-    }
-
-    .hero h1 {
-      font-size: clamp(65px, 9vw, 115px);
-      line-height: .92;
-      max-width: 680px;
-      margin-bottom: 30px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    .hero p {
-      color: #d0c7bb;
-      max-width: 440px;
-      font-size: 14px;
-      line-height: 2;
-      margin-bottom: 38px;
-    }
-
-    .gold-button {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--black);
-      padding: 15px 30px;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 1px solid var(--gold);
-      transition: .3s;
-      cursor: pointer;
-    }
-
-    .gold-button:hover {
-      background: transparent;
-      color: var(--gold);
-    }
-
-    .outline-button {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 14px 28px;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: .3s;
-    }
-
-    .outline-button:hover {
-      background: var(--gold);
-      color: var(--black);
-    }
-
-    section {
-      padding: 110px 8%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(42px, 5vw, 65px);
-      line-height: 1;
-      margin-bottom: 17px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-
-    .collection {
-      background: var(--ivory);
-      color: var(--black);
-    }
-
-    .collection .eyebrow {
-      color: #987744;
-    }
-
-    .collection .section-heading p {
-      color: #766e64;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    .product-card {
-      background: #eae2d5;
-      overflow: hidden;
-      transition: transform .3s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-8px);
-    }
-
-    .product-image {
-      height: 330px;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-
-    .product-image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, rgba(0,0,0,.15), transparent 60%);
-    }
-
-    .saffron {
-      background-image: url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=85');
-    }
-
-    .pistachio {
-      background-image: url('https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85');
-    }
-
-    .vanilla {
-      background-image: url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85');
-    }
-
-    .product-info {
-      padding: 27px 24px 30px;
-    }
-
-    .product-number {
-      color: #9a7848;
-      font-size: 10px;
-      letter-spacing: 3px;
-      margin-bottom: 10px;
-    }
-
-    .product-info h3 {
-      font-size: 33px;
-      margin-bottom: 10px;
-    }
-
-    .product-info p {
-      color: #70665c;
-      font-size: 12px;
-      line-height: 1.9;
-      min-height: 48px;
-    }
-
-    .product-info button {
-      margin-top: 23px;
-      padding: 12px 20px;
-      background: transparent;
-      border: 1px solid #a48a60;
-      color: #59442b;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    .product-info button:hover {
-      background: #211811;
-      color: white;
-    }
-
-    .story {
-      background: var(--brown);
-      text-align: center;
-      position: relative;
-    }
-
-    .story-inner {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    .story h2 {
-      font-size: clamp(45px, 6vw, 75px);
-      line-height: 1;
-      margin-bottom: 30px;
-    }
-
-    .story h2 span {
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    .story p {
-      color: #c6bbae;
-      font-size: 14px;
-      line-height: 2.2;
-      margin: 15px auto;
-      max-width: 650px;
-    }
-
-    .story .outline-button {
-      margin-top: 30px;
-    }
-
-    .experience {
-      text-align: center;
-      background:
-        linear-gradient(rgba(16,15,13,.85), rgba(16,15,13,.9)),
-        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover;
-    }
-
-    .experience h2 {
-      font-size: clamp(43px, 6vw, 70px);
-      margin-bottom: 20px;
-    }
-
-    .experience p {
-      max-width: 550px;
-      margin: auto auto 35px;
-      color: #c9c0b5;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .quote {
-      padding: 90px 8%;
-      text-align: center;
-      background: var(--ivory);
-      color: var(--black);
-    }
-
-    .quote h2 {
-      font-size: clamp(35px, 5vw, 60px);
-      font-style: italic;
-      max-width: 750px;
-      margin: auto;
-      line-height: 1.15;
-    }
-
-    .quote p {
-      margin-top: 25px;
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: #8b7048;
-    }
-
-    footer {
-      padding: 65px 8% 30px;
-      text-align: center;
-      background: #0b0a09;
-    }
-
-    footer .logo {
-      font-size: 37px;
-      margin-bottom: 15px;
-      display: inline-block;
-    }
-
-    footer p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .footer-links a {
-      color: #d6cabc;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .copyright {
-      border-top: 1px solid var(--line);
-      padding-top: 25px;
-      color: #777068;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 25px;
-      left: 50%;
-      transform: translate(-50%, 100px);
-      background: var(--gold);
-      color: var(--black);
-      padding: 14px 25px;
-      font-size: 12px;
-      z-index: 50;
-      transition: .35s;
-      opacity: 0;
-    }
-
-    .toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
-
-    @media (max-width: 800px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #100f0d;
-        padding: 25px;
-        flex-direction: column;
-        gap: 25px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hero {
-        min-height: 620px;
-        background-position: 60% center;
-      }
-
-      .hero-content {
-        padding: 90px 8%;
-      }
-
-      section {
-        padding: 80px 6%;
-      }
-
-      .products {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-      }
-
-      .product-image {
-        height: 360px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .logo {
-        font-size: 25px;
-      }
-
-      .hero h1 {
-        font-size: 65px;
-      }
-
-      .product-image {
-        height: 290px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chai Culture | A Royal Tea Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#100f0d;
+  --brown:#211811;
+  --gold:#c9a76a;
+  --ivory:#f4efe5;
+  --muted:#aaa096;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ivory);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.serif{font-family:'Cormorant Garamond',serif}
+.announcement{text-align:center;padding:9px;background:var(--gold);color:#15110c;font-size:10px;letter-spacing:3px}
+header{position:sticky;top:0;z-index:50;background:#100f0df2;border-bottom:1px solid #c9a76a35;backdrop-filter:blur(15px)}
+.nav{max-width:1300px;margin:auto;padding:19px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold);letter-spacing:2px;font-weight:600}
+.navlinks{display:flex;gap:27px;list-style:none}
+.navlinks button{background:none;border:0;color:#e3dbcf;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.navlinks button:hover,.navlinks button.active{color:var(--gold)}
+.menu{display:none;background:none;color:var(--gold);border:0;font-size:25px}
+.page{display:none;min-height:70vh}
+.page.active{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:690px;display:flex;align-items:center;background:linear-gradient(90deg,#100f0df5 0%,#100f0dbb 55%,#100f0d20),url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1900&q=90') center/cover}
+.hero-inner{width:100%;max-width:1300px;margin:auto;padding:100px 8%}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:5px;text-transform:uppercase;margin-bottom:23px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+.hero h1{font-size:clamp(70px,10vw,125px);line-height:.88;margin-bottom:30px}
+.hero h1 em{color:var(--gold)}
+.hero p{max-width:440px;color:#d0c7bb;font-size:14px;line-height:2;margin-bottom:35px}
+.btn{display:inline-block;padding:15px 27px;background:var(--gold);color:#17120c;border:1px solid var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn-outline{background:transparent;color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--black)}
+.section{padding:105px 8%}
+.heading{text-align:center;margin-bottom:55px}
+.heading h2{font-size:clamp(43px,6vw,70px);line-height:1.05}
+.heading p{font-size:13px;color:var(--muted);margin-top:15px;line-height:1.8}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1150px;margin:auto}
+.product{background:#eae2d5;color:#17130f;overflow:hidden;transition:.3s}
+.product:hover{transform:translateY(-7px)}
+.product-img{height:340px;background-size:cover;background-position:center}
+.product-info{padding:25px}
+.product-info small{color:#987744;letter-spacing:2px;font-size:9px}
+.product-info h3{font-size:35px;margin:9px 0}
+.product-info p{color:#70665c;font-size:12px;line-height:1.9}
+.product-info button{margin-top:20px;border:1px solid #9b8057;padding:12px 19px;background:none;color:#59442b;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.product-info button:hover{background:#211811;color:white}
+.saffron{background-image:url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=85')}
+.pistachio{background-image:url('https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85')}
+.vanilla{background-image:url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85')}
+.dark-section{background:var(--brown)}
+.story-content{max-width:790px;margin:auto;text-align:center}
+.story-content h2{font-size:clamp(48px,7vw,82px);line-height:1}
+.story-content h2 em{color:var(--gold)}
+.story-content p{color:#c9bfb2;font-size:14px;line-height:2.2;margin:22px auto}
+.banner{min-height:420px;background:linear-gradient(#100f0d99,#100f0ddd),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover;display:grid;place-items:center;text-align:center;padding:60px 8%}
+.banner h2{font-size:clamp(45px,7vw,75px);line-height:1.05;margin-bottom:20px}
+.banner p{max-width:550px;color:#d0c7bb;line-height:2;font-size:13px;margin:0 auto 25px}
+.inner-hero{padding:105px 8%;text-align:center;background:linear-gradient(#100f0dbd,#100f0d),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85') center/cover}
+.inner-hero h1{font-size:clamp(55px,8vw,90px)}
+.inner-hero h1 em{color:var(--gold)}
+.inner-hero p{color:#c8beb2;max-width:560px;margin:18px auto;line-height:2;font-size:13px}
+.recipe-grid,.cafe-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.recipe,.cafe-card{background:#201a14;padding:25px}
+.recipe img,.cafe-card img{width:100%;height:240px;object-fit:cover}
+.recipe h3,.cafe-card h3{font-size:30px;margin:15px 0 7px}
+.recipe p,.cafe-card p{font-size:12px;color:#b9aea0;line-height:1.9}
+.quiz-box{max-width:620px;margin:auto;background:#211811;border:1px solid #c9a76a45;padding:35px;text-align:center}
+.quiz-box h3{font-size:35px;margin-bottom:22px}
+.quiz-options{display:grid;gap:12px}
+.quiz-options button{background:transparent;border:1px solid #c9a76a77;padding:15px;color:var(--ivory);text-align:left}
+.quiz-options button:hover{background:var(--gold);color:#17120c}
+.quiz-result{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:35px;margin-top:25px}
+.fav-list{max-width:850px;margin:auto;display:grid;gap:12px}
+.fav-item{display:flex;justify-content:space-between;align-items:center;padding:20px;background:#211811;border:1px solid #c9a76a35}
+.fav-item button{background:none;border:1px solid var(--gold);color:var(--gold);padding:9px 14px;font-size:10px}
+.contact-form{max-width:650px;margin:auto;display:grid;gap:15px}
+.contact-form input,.contact-form textarea{width:100%;padding:16px;background:#211811;color:white;border:1px solid #c9a76a50;outline:none}
+.contact-form textarea{min-height:130px;resize:vertical}
+.quote{background:var(--ivory);color:#17130f;text-align:center;padding:90px 8%}
+.quote h2{font-size:clamp(35px,5vw,60px);max-width:800px;margin:auto;font-style:italic;line-height:1.2}
+.quote p{font-size:10px;letter-spacing:4px;color:#987744;margin-top:25px}
+footer{text-align:center;background:#090807;padding:60px 8% 25px}
+footer .logo{display:inline-block;margin-bottom:12px}
+footer p{font-size:12px;color:var(--muted);margin-bottom:25px}
+.footer-nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:35px}
+.footer-nav button{background:none;border:0;color:#d5cabc;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.copyright{border-top:1px solid #c9a76a35;padding-top:22px;color:#777068;font-size:10px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:var(--gold);color:#17120c;padding:14px 22px;opacity:0;transition:.3s;z-index:100;font-size:12px;text-align:center;width:max-content;max-width:90%}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:850px){
+.menu{display:block}
+.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#100f0d;padding:25px;flex-direction:column;align-items:center;border-bottom:1px solid #c9a76a35}
+.navlinks.open{display:flex}
+.products{grid-template-columns:1fr;max-width:470px}
+.recipe-grid,.cafe-grid{grid-template-columns:1fr}
+.hero{min-height:600px}
+.section{padding:75px 6%}
+}
+</style>
 </head>
-
 <body>
+<div class="announcement">THE ART OF ROYAL CHAI · A REFINED TEA EXPERIENCE</div>
+<header>
+<nav class="nav">
+<a class="logo" href="#" onclick="showPage('home');return false">CHAI CULTURE.</a>
+<button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+<ul class="navlinks" id="navlinks">
+<li><button data-page="home" class="active">Home</button></li>
+<li><button data-page="about">About Us</button></li>
+<li><button data-page="shop">Shop</button></li>
+<li><button data-page="ritual">Ritual</button></li>
+<li><button data-page="quiz">Chai Quiz</button></li>
+<li><button data-page="cafe">Café</button></li>
+<li><button data-page="favourites">Favourites ♡</button></li>
+<li><button data-page="contact">Contact</button></li>
+</ul>
+</nav>
+</header>
 
-  <div class="announcement">
-    A refined tea experience · Welcome to Chai Culture
-  </div>
+<main>
+<div class="page active" id="home">
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">The House of Exceptional Chai</div>
+<h1>Experience<br><em>Royalty.</em></h1>
+<p>Thoughtfully crafted blends. Timeless elegance. Discover a world where every cup becomes an extraordinary ritual.</p>
+<button class="btn" onclick="showPage('shop')">Explore The Collection</button>
+</div>
+</section>
+<section class="section">
+<div class="heading"><div class="eyebrow">A Curated Selection</div><h2>Our Signature Blends</h2><p>Three distinctive creations, imagined for moments worth remembering.</p></div>
+<div class="products" id="homeProducts"></div>
+</section>
+<section class="banner">
+<div><div class="eyebrow">The Chai Culture Philosophy</div><h2>The Beauty of<br><em style="color:var(--gold)">Slowing Down.</em></h2><p>Discover the pleasure of a carefully crafted cup and the quiet luxury of taking a moment for yourself.</p><button class="btn" onclick="showPage('about')">Our Story</button></div>
+</section>
+<div class="quote"><h2>"Luxury is not about more. It is about making every little moment matter."</h2><p>THE CHAI CULTURE PHILOSOPHY</p></div>
+</div>
 
-  <header>
-    <nav class="navbar">
-      <a href="#home" class="logo">CHAI CULTURE.</a>
+<div class="page" id="about">
+<div class="inner-hero"><div class="eyebrow">Beyond The Ordinary</div><h1>Our <em>Story.</em></h1><p>A modern expression of the timeless pleasure of chai.</p></div>
+<section class="section dark-section"><div class="story-content">
+<div class="eyebrow">The Art of Slow Living</div>
+<h2>More Than Tea.<br><em>A Way of Life.</em></h2>
+<p>Not just a cup of tea. An experience worth slowing down for.</p>
+<p>Chai Culture is an expression of modern elegance. Inspired by the beauty of simplicity, we bring together thoughtfully imagined flavours, refined aesthetics and the timeless pleasure of taking a moment for yourself.</p>
+<p>We believe luxury lives in the little things: the aroma, the first sip, the quiet pause and the beauty of an everyday ritual.</p>
+<p>Our vision is simple: to make ordinary moments feel extraordinary through a distinctive and considered tea experience.</p>
+<button class="btn" onclick="showPage('shop')">Discover Our Blends</button>
+</div></section>
+</div>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="page" id="shop">
+<div class="inner-hero"><div class="eyebrow">The Signature Collection</div><h1>Discover The <em>Blends.</em></h1><p>Thoughtfully imagined flavours, each with its own distinctive character.</p></div>
+<section class="section"><div class="products" id="shopProducts"></div></section>
+</div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#story">Our Story</a></li>
-        <li><a href="#experience">Experience</a></li>
-      </ul>
-    </nav>
-  </header>
+<div class="page" id="ritual">
+<div class="inner-hero"><div class="eyebrow">A Moment To Yourself</div><h1>The Chai <em>Ritual.</em></h1><p>Beautiful ways to prepare, serve and savour your favourite cup.</p></div>
+<section class="section">
+<div class="heading"><h2>Inspired By The Everyday</h2><p>Simple serving inspiration for a more considered tea moment.</p></div>
+<div class="recipe-grid">
+<article class="recipe"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=85" alt="A cup of tea"><h3>The Classic Chai Moment</h3><p>Warm your favourite cup, prepare your preferred chai blend, and take a moment to enjoy its aroma before the first sip.</p></article>
+<article class="recipe"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85" alt="Tea preparation"><h3>The Slow Evening</h3><p>Settle into a quiet evening with a warm cup of tea, soft lighting and a little time away from the rush of the day.</p></article>
+</div>
+</section>
+</div>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">The House of Exceptional Chai</div>
+<div class="page" id="quiz">
+<div class="inner-hero"><div class="eyebrow">Find Your Signature Blend</div><h1>The Chai <em>Quiz.</em></h1><p>A little discovery to find the blend that matches your taste.</p></div>
+<section class="section">
+<div class="quiz-box">
+<div class="eyebrow">Question 01</div>
+<h3>What kind of tea moment do you love?</h3>
+<div class="quiz-options" id="quizOptions">
+<button onclick="quizAnswer('saffron')">A delicate, elegant and aromatic experience.</button>
+<button onclick="quizAnswer('pistachio')">A creamy, smooth and indulgent moment.</button>
+<button onclick="quizAnswer('vanilla')">A rich, comforting and timeless cup.</button>
+</div>
+<div id="quizResult"></div>
+<button class="btn btn-outline" style="margin-top:25px" onclick="resetQuiz()">Start Again</button>
+</div>
+</section>
+</div>
 
-        <h1>
-          A Taste of<br>
-          <span>Royalty.</span>
-        </h1>
+<div class="page" id="cafe">
+<div class="inner-hero"><div class="eyebrow">A Space To Savour</div><h1>The Chai <em>Café.</em></h1><p>Imagine a space where thoughtful design and the pleasure of tea come together.</p></div>
+<section class="section">
+<div class="cafe-grid">
+<article class="cafe-card"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Elegant cafe interior"><h3>Quiet Elegance</h3><p>A calm, welcoming atmosphere inspired by warm materials, refined details and thoughtful design.</p></article>
+<article class="cafe-card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee and tea setting"><h3>Made For Moments</h3><p>A place to pause, reconnect and enjoy the simple pleasure of a beautifully prepared drink.</p></article>
+</div>
+</section>
+</div>
 
-        <p>
-          Discover a world where timeless tea traditions meet
-          contemporary elegance. Every cup is an invitation
-          to slow down and savour something extraordinary.
-        </p>
+<div class="page" id="favourites">
+<div class="inner-hero"><div class="eyebrow">Your Personal Collection</div><h1>Your <em>Favourites.</em></h1><p>Keep the blends you love close at hand.</p></div>
+<section class="section"><div class="fav-list" id="favList"></div></section>
+</div>
 
-        <a href="#collection" class="gold-button">
-          Discover the Collection
-        </a>
-      </div>
-    </section>
+<div class="page" id="contact">
+<div class="inner-hero"><div class="eyebrow">We Would Love To Hear From You</div><h1>Get In <em>Touch.</em></h1><p>Questions, ideas or a little note? Send us a message.</p></div>
+<section class="section">
+<form class="contact-form" id="contactForm">
+<input required name="name" placeholder="Your name">
+<input required type="email" name="email" placeholder="Your email address">
+<input name="subject" placeholder="Subject">
+<textarea required name="message" placeholder="Your message"></textarea>
+<button class="btn" type="submit">Send Enquiry</button>
+<p style="color:var(--muted);font-size:11px">Demo contact form: connect an email service to receive messages.</p>
+</form>
+</section>
+</div>
+</main>
 
-    <section class="collection" id="collection">
-      <div class="section-heading">
-        <div class="eyebrow">Curated with Elegance</div>
-        <h2>Signature Collection</h2>
-        <p>Three distinctive blends. One unforgettable experience.</p>
-      </div>
+<footer>
+<a class="logo" href="#" onclick="showPage('home');return false">CHAI CULTURE.</a>
+<p>Where elegance meets the art of chai.</p>
+<div class="footer-nav">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('about')">About Us</button>
+<button onclick="showPage('shop')">Shop</button>
+<button onclick="showPage('ritual')">Ritual</button>
+<button onclick="showPage('contact')">Contact</button>
+</div>
+<div class="copyright">© 2026 CHAI CULTURE. ALL RIGHTS RESERVED.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 
-      <div class="products">
-
-        <article class="product-card">
-          <div class="product-image saffron"></div>
-          <div class="product-info">
-            <div class="product-number">01 — THE GOLDEN BLEND</div>
-            <h3>Saffron Silk</h3>
-            <p>
-              Delicate saffron, creamy tea and subtle vanilla
-              come together in a beautifully smooth blend.
-            </p>
-            <button class="product-button"
-              data-name="Saffron Silk">Discover Blend</button>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-image pistachio"></div>
-          <div class="product-info">
-            <div class="product-number">02 — THE SIGNATURE BLEND</div>
-            <h3>Pistachio Crème</h3>
-            <p>
-              Smooth pistachio notes meet velvety milk tea
-              for a rich and indulgent experience.
-            </p>
-            <button class="product-button"
-              data-name="Pistachio Crème">Discover Blend</button>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-image vanilla"></div>
-          <div class="product-info">
-            <div class="product-number">03 — THE EVENING BLEND</div>
-            <h3>Midnight Vanilla</h3>
-            <p>
-              Rich black tea meets soft vanilla and warm
-              aromatic notes in a timeless combination.
-            </p>
-            <button class="product-button"
-              data-name="Midnight Vanilla">Discover Blend</button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="story" id="story">
-      <div class="story-inner">
-        <div class="eyebrow">Beyond the Ordinary</div>
-
-        <h2>The Art of <span>Slow Living.</span></h2>
-
-        <p>
-          Not just a cup of tea. An experience worth slowing down for.
-        </p>
-
-        <p>
-          Chai Culture is an expression of modern elegance.
-          Inspired by the beauty of simplicity, we bring together
-          thoughtfully imagined flavours, refined aesthetics and
-          the timeless pleasure of taking a moment for yourself.
-        </p>
-
-        <p>
-          We believe luxury lives in the little things:
-          the aroma, the first sip, the quiet pause and
-          the beauty of an everyday ritual.
-        </p>
-
-        <a href="#experience" class="outline-button">
-          Discover Our Philosophy
-        </a>
-      </div>
-    </section>
-
-    <section class="experience" id="experience">
-      <div class="eyebrow">A Moment of Your Own</div>
-      <h2>Make Every Sip<br>Feel Extraordinary.</h2>
-
-      <p>
-        Create a little space in your day for something beautiful.
-        Explore the Chai Culture collection and rediscover the
-        pleasure of a truly special tea moment.
-      </p>
-
-      <a href="#collection" class="gold-button">
-        Explore Our Blends
-      </a>
-    </section>
-
-    <section class="quote">
-      <h2>
-        "Luxury is not about more. It is about making
-        every little moment matter."
-      </h2>
-      <p>THE CHAI CULTURE PHILOSOPHY</p>
-    </section>
-  </main>
-
-  <footer>
-    <a href="#home" class="logo">CHAI CULTURE.</a>
-
-    <p>Where elegance meets the art of chai.</p>
-
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#collection">Collection</a>
-      <a href="#story">Our Story</a>
-      <a href="#experience">Experience</a>
-    </div>
-
-    <div class="copyright">
-      © 2026 CHAI CULTURE. ALL RIGHTS RESERVED.
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    const toast = document.getElementById('toast');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
-      });
-    });
-
-    let toastTimer;
-
-    document.querySelectorAll('.product-button').forEach(button => {
-      button.addEventListener('click', () => {
-        const name = button.dataset.name;
-        toast.textContent = name + ' — Thank you for exploring our collection.';
-        toast.classList.add('show');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2600);
-      });
-    });
-  </script>
-
+<script>
+const blends=[
+{name:'Saffron Silk',number:'01 — THE GOLDEN BLEND',desc:'Delicate saffron, creamy tea and subtle vanilla in a beautifully smooth blend.',photo:'saffron'},
+{name:'Pistachio Crème',number:'02 — THE SIGNATURE BLEND',desc:'Smooth pistachio notes meet velvety milk tea for a rich, indulgent experience.',photo:'pistachio'},
+{name:'Midnight Vanilla',number:'03 — THE EVENING BLEND',desc:'Rich black tea meets soft vanilla and warm aromatic notes in a timeless combination.',photo:'vanilla'}
+];
+let favourites=JSON.parse(localStorage.getItem('chaiCultureFavourites')||'[]');
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const page=document.getElementById(id);
+if(!page)return;
+page.classList.add('active');
+document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+document.getElementById('navlinks').classList.remove('open');
+document.getElementById('menu').textContent='☰';
+if(id==='favourites')renderFavourites();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menu').addEventListener('click',()=>{
+const n=document.getElementById('navlinks');
+n.classList.toggle('open');
+document.getElementById('menu').textContent=n.classList.contains('open')?'✕':'☰';
+});
+function productCard(item){
+return `<article class="product"><div class="product-img ${item.photo}"></div><div class="product-info"><small>${item.number}</small><h3>${item.name}</h3><p>${item.desc}</p><button onclick="toggleFavourite('${item.name}')">♡ Save Favourite</button></div></article>`;
+}
+document.getElementById('homeProducts').innerHTML=blends.map(productCard).join('');
+document.getElementById('shopProducts').innerHTML=blends.map(productCard).join('');
+function toggleFavourite(name){
+if(favourites.includes(name)){favourites=favourites.filter(x=>x!==name);notify(name+' removed from favourites');}
+else{favourites.push(name);notify(name+' saved to favourites');}
+localStorage.setItem('chaiCultureFavourites',JSON.stringify(favourites));
+}
+function renderFavourites(){
+const el=document.getElementById('favList');
+el.innerHTML=favourites.length?favourites.map(n=>`<div class="fav-item"><span class="serif" style="font-size:27px">${n}</span><button onclick="toggleFavourite('${n}');renderFavourites()">REMOVE</button></div>`).join(''):'<div class="story-content"><h2>Your collection is <em>waiting.</em></h2><p>You have not saved any blends yet. Visit the shop to discover your favourites.</p><button class="btn" onclick="showPage(\'shop\')">Explore The Shop</button></div>';
+}
+function quizAnswer(type){
+const found={saffron:'Saffron Silk',pistachio:'Pistachio Crème',vanilla:'Midnight Vanilla'}[type];
+document.getElementById('quizOptions').style.display='none';
+document.getElementById('quizResult').innerHTML=`<div class="quiz-result">Your blend is ${found}.</div><p style="color:#c9bfb2;font-size:12px;margin-top:10px">A signature choice for your next tea moment.</p><button class="btn" style="margin-top:20px" onclick="showPage('shop')">Discover Your Blend</button>`;
+}
+function resetQuiz(){
+document.getElementById('quizOptions').style.display='grid';
+document.getElementById('quizResult').innerHTML='';
+}
+let toastTimer;
+function notify(message){
+const t=document.getElementById('toast');
+t.textContent=message;t.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+document.getElementById('contactForm').addEventListener('submit',e=>{
+e.preventDefault();
+notify('Thank you! Your message has been prepared.');
+e.target.reset();
+});
+</script>
 </body>
 </html>
