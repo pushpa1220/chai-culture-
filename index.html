@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chai Culture | Every Cup Has a Story</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #17110e;
+            color: #f4e9d8;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #453326;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            color: #d6aa69;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #e9d8c4;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: #d6aa69;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            background:
+                linear-gradient(90deg, #17110e 25%, rgba(23,17,14,.65)),
+                url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1800')
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tagline {
+            color: #d6aa69;
+            letter-spacing: 5px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 100px);
+            line-height: .95;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: #d6aa69;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            color: #d0bda9;
+            line-height: 1.8;
+            max-width: 460px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c69b60;
+            color: #17110e;
+            padding: 15px 30px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #f0d3a4;
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #c69b60;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            color: #b9a593;
+            max-width: 550px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .chai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 55px;
+            text-align: left;
+        }
+
+        .chai-card {
+            background: #241a14;
+            border: 1px solid #493626;
+            transition: .3s;
+            overflow: hidden;
+        }
+
+        .chai-card:hover {
+            transform: translateY(-7px);
+            border-color: #c69b60;
+        }
+
+        .chai-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .chai-info {
+            padding: 25px;
+        }
+
+        .chai-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #d6aa69;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .chai-info p {
+            color: #b9a593;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            border-top: 1px solid #453326;
+            padding: 35px 8%;
+            text-align: center;
+            color: #a58d78;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+
+            .chai-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CHAI CULTURE.</div>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#explore">EXPLORE</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <div class="tagline">A WORLD BREWED IN CULTURE</div>
+
+            <h1>
+                Every Cup<br>
+                Has a <span>Story.</span>
+            </h1>
+
+            <p>
+                From the streets of India to your favourite corner,
+                discover the beautiful world of chai.
+                Every flavour has a tradition. Every sip has a story.
+            </p>
+
+            <a href="#explore" class="btn">EXPLORE THE WORLD OF CHAI →</a>
+
+        </div>
+    </section>
+
+    <section class="section" id="explore">
+
+        <div class="section-label">DISCOVER THE FLAVOURS</div>
+
+        <h2>A Cup for Every Mood.</h2>
+
+        <p class="intro">
+            Chai is more than just tea. It is tradition,
+            comfort, culture and a little bit of magic.
+        </p>
+
+        <div class="chai-grid">
+
+            <div class="chai-card">
+                <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=700"
+                     alt="Masala chai">
+                <div class="chai-info">
+                    <h3>Masala Chai</h3>
+                    <p>A beautiful blend of tea, milk and aromatic spices.</p>
+                </div>
+            </div>
+
+            <div class="chai-card">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=700"
+                     alt="Ginger chai">
+                <div class="chai-info">
+                    <h3>Adrak Chai</h3>
+                    <p>A comforting cup with the warmth of fresh ginger.</p>
+                </div>
+            </div>
+
+            <div class="chai-card">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=700"
+                     alt="Milk tea">
+                <div class="chai-info">
+                    <h3>Classic Chai</h3>
+                    <p>The timeless everyday companion loved by tea lovers.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="about">
+
+        <div class="section-label">OUR PHILOSOPHY</div>
+
+        <h2>More Than Just Tea.</h2>
+
+        <p class="intro">
+            A celebration of flavours, traditions and stories.
+            Welcome to Chai Culture, where every cup brings
+            people a little closer.
+        </p>
+
+    </section>
+
+    <footer>
+        © 2026 CHAI CULTURE. MADE WITH LOVE AND CHAI.
+    </footer>
+
+</body>
+</html>
