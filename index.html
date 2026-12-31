@@ -4,21 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chai Culture — A Little Cup of Happiness</title>
-
+<meta name="theme-color" content="#17110e">
+<title>Chai Culture | The Art of Indian Chai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #f8f4ed;
-  --beige: #eee5d8;
-  --mocha: #513b30;
-  --brown: #34251e;
-  --gold: #b18a5b;
-  --text: #3c3029;
-  --muted: #87786d;
-  --white: #fffdf9;
+  --black: #17110e;
+  --dark: #201712;
+  --panel: #291e18;
+  --panel2: #32231b;
+  --gold: #d5b477;
+  --gold-light: #ead4a9;
+  --cream: #f4ecdf;
+  --muted: #aa9988;
+  --line: rgba(213,180,119,.22);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,140 +28,187 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--cream);
-  color: var(--text);
+  background: var(--black);
+  color: var(--cream);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
 button, a { font: inherit; }
-
+button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
+::selection { background: var(--gold); color: var(--black); }
+
 header {
-  height: 78px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(248,244,237,.96);
   position: sticky;
   top: 0;
-  z-index: 20;
-  border-bottom: 1px solid #e9dfd2;
+  z-index: 50;
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(23,17,14,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(15px);
 }
 
 .logo {
+  color: var(--gold);
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: 700;
-  color: var(--mocha);
-  letter-spacing: -.7px;
+  font-size: 25px;
+  letter-spacing: 1px;
+  font-weight: 600;
 }
 
-.logo span { color: var(--gold); }
+.logo span { color: var(--cream); }
 
 nav {
   display: flex;
-  gap: 27px;
   align-items: center;
+  gap: 28px;
 }
 
 nav a {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: .25s;
+  color: #c4b6a7;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  transition: color .3s;
 }
 
 nav a:hover { color: var(--gold); }
 
-.menu-button {
+.menu-toggle {
   display: none;
-  background: none;
-  border: 0;
-  font-size: 25px;
-  color: var(--mocha);
-  cursor: pointer;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  background: transparent;
+  padding: 9px 13px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .hero {
-  min-height: 650px;
-  padding: 85px 8%;
+  min-height: 690px;
+  position: relative;
   display: flex;
   align-items: center;
+  padding: 90px 10%;
   background:
-    linear-gradient(90deg,rgba(35,25,20,.75),rgba(35,25,20,.05)),
-    url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1800&q=90')
+    linear-gradient(90deg,rgba(17,11,8,.94),rgba(17,11,8,.62) 48%,rgba(17,11,8,.12)),
+    url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=2000&q=90')
     center/cover;
-  color: white;
 }
 
-.hero-content { max-width: 590px; }
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--gold);
+.hero-content {
+  max-width: 690px;
+  animation: reveal 1s ease both;
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px,7vw,83px);
-  line-height: 1.08;
-  margin: 22px 0;
-  font-weight: 500;
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(52px,7.5vw,94px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 27px 0;
+  letter-spacing: -2px;
 }
+
+.hero h1 span { color: var(--gold); }
 
 .hero p {
-  max-width: 430px;
-  line-height: 1.9;
-  color: #f0e8df;
-  font-size: 15px;
+  max-width: 470px;
+  color: #d0c2b2;
+  line-height: 2;
+  font-size: 14px;
 }
 
-.primary-btn {
-  display: inline-block;
-  margin-top: 27px;
-  padding: 14px 25px;
-  background: var(--white);
-  color: var(--brown);
-  border: 1px solid var(--white);
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .25s;
-}
-
-.primary-btn:hover {
+.gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 16px 26px;
   background: var(--gold);
-  border-color: var(--gold);
+  color: var(--black);
+  border: 1px solid var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.gold-btn:hover {
+  background: transparent;
+  color: var(--gold);
   transform: translateY(-3px);
 }
 
-section { padding: 95px 8%; }
+.outline-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 12px 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .3s;
+}
 
-.section-heading {
+.outline-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 32px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,.2);
+  padding-top: 17px;
+  color: #c5b8a9;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+section { padding: 105px 9%; }
+
+.heading {
   text-align: center;
-  margin: 0 auto 45px;
-  max-width: 600px;
+  max-width: 650px;
+  margin: 0 auto 55px;
 }
 
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(34px,5vw,48px);
-  font-weight: 500;
-  margin: 13px 0;
-  color: var(--mocha);
+.heading h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(37px,5vw,56px);
+  font-weight: 400;
+  color: var(--cream);
+  margin: 15px 0;
 }
 
-.section-heading p {
+.heading p {
   color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.collection {
+  background: var(--dark);
 }
 
 .cards {
@@ -169,294 +218,300 @@ section { padding: 95px 8%; }
 }
 
 .card {
-  background: var(--white);
-  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid rgba(213,180,119,.12);
   overflow: hidden;
-  transition: transform .3s, box-shadow .3s;
-  border: 1px solid #eee5d9;
+  transition: transform .4s,border-color .4s;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px rgba(69,49,36,.09);
+  transform: translateY(-8px);
+  border-color: var(--gold);
 }
 
-.card img {
-  width: 100%;
-  height: 265px;
-  object-fit: cover;
+.card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image img {
   display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  transition: transform .7s;
 }
 
-.card-content { padding: 23px; }
+.card:hover .card-image img { transform: scale(1.06); }
+
+.card-content { padding: 25px; }
+
+.card-number {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
 
 .card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--mocha);
-  margin-bottom: 9px;
+  font-family: 'Playfair Display',serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 12px 0;
 }
 
 .card p {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
 .card-actions {
   display: flex;
   gap: 10px;
+  margin-top: 23px;
   flex-wrap: wrap;
-  margin-top: 20px;
 }
 
-.secondary-btn {
-  border: 1px solid #d9c7b3;
+.text-link {
+  border: 0;
   background: transparent;
-  color: var(--mocha);
-  padding: 10px 15px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 700;
-  transition: .2s;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.secondary-btn:hover {
-  background: var(--mocha);
-  color: white;
-  border-color: var(--mocha);
-}
+.text-link:hover { color: var(--cream); }
 
-.about {
-  background: var(--beige);
-}
-
-.about-inner {
-  max-width: 850px;
-  margin: auto;
+.philosophy {
   text-align: center;
+  background:
+    linear-gradient(rgba(23,17,14,.89),rgba(23,17,14,.89)),
+    url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
 }
 
-.about-inner h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(35px,5vw,52px);
-  font-weight: 500;
-  color: var(--mocha);
-  margin: 17px 0;
+.philosophy-inner { max-width: 800px; margin: auto; }
+
+.philosophy h2 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 400;
+  font-size: clamp(40px,6vw,65px);
+  line-height: 1.2;
+  margin: 25px 0;
 }
 
-.about-inner p {
-  max-width: 690px;
+.philosophy h2 span { color: var(--gold); }
+
+.philosophy p {
+  max-width: 650px;
   margin: auto;
-  color: var(--muted);
+  color: #c4b5a5;
   font-size: 14px;
-  line-height: 2;
+  line-height: 2.1;
 }
 
-.about-decoration {
-  font-size: 35px;
-  margin-top: 25px;
-}
+.recipes { background: var(--black); }
 
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 22px;
+  gap: 20px;
 }
 
 .recipe {
-  background: var(--beige);
   padding: 30px;
-  border-radius: 12px;
+  background: var(--panel);
+  border-top: 2px solid var(--gold);
 }
 
 .recipe .number {
   color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
 .recipe h3 {
   font-family: 'Playfair Display',serif;
   font-size: 25px;
-  margin: 13px 0;
-  color: var(--mocha);
+  font-weight: 400;
+  margin: 17px 0;
 }
 
 .recipe p {
-  font-size: 13px;
-  line-height: 1.9;
   color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
 }
 
-.recipe button { margin-top: 17px; }
+.recipe .outline-btn { margin-top: 20px; }
 
-.quiz-section {
-  background: var(--beige);
-}
+.quiz-section { background: var(--dark); }
 
 .quiz-box {
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
-  background: var(--white);
-  border-radius: 15px;
-  padding: 40px;
+  background: var(--panel);
+  padding: 42px;
+  border: 1px solid var(--line);
   text-align: center;
 }
 
 .quiz-box h3 {
   font-family: 'Playfair Display',serif;
-  font-size: 25px;
-  color: var(--mocha);
-  margin: 15px 0 25px;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 25px 0;
 }
 
 .quiz-option {
-  width: 100%;
   display: block;
+  width: 100%;
   text-align: left;
-  padding: 15px 18px;
-  border-radius: 9px;
-  background: var(--cream);
-  border: 1px solid #e8ded1;
-  margin: 10px 0;
-  cursor: pointer;
-  color: var(--text);
-  font-size: 13px;
-  transition: .2s;
+  padding: 17px;
+  margin: 11px 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--cream);
+  font-size: 12px;
+  transition: .3s;
 }
 
 .quiz-option:hover {
-  background: var(--mocha);
-  color: white;
+  background: var(--gold);
+  color: var(--black);
 }
 
 #quiz-result {
-  margin-top: 20px;
-  line-height: 1.8;
   color: var(--gold);
-  font-weight: 600;
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 20px 0;
 }
 
 .cafe {
-  background:
-    linear-gradient(rgba(48,33,26,.72),rgba(48,33,26,.72)),
-    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1500&q=85')
-    center/cover;
-  color: white;
+  min-height: 500px;
+  display: grid;
+  place-items: center;
   text-align: center;
+  background:
+    linear-gradient(rgba(22,14,10,.76),rgba(22,14,10,.85)),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1700&q=85')
+    center/cover;
 }
+
+.cafe-inner { max-width: 650px; }
 
 .cafe h2 {
   font-family: 'Playfair Display',serif;
-  font-size: clamp(38px,5vw,55px);
-  font-weight: 500;
-  margin: 18px 0;
+  font-weight: 400;
+  font-size: clamp(42px,6vw,62px);
+  margin: 20px 0;
 }
 
 .cafe p {
-  max-width: 550px;
-  margin: auto;
-  color: #eee3d8;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-.cafe .primary-btn {
-  background: var(--cream);
-  border-color: var(--cream);
+  color: #d0c1b1;
+  font-size: 13px;
+  line-height: 2;
 }
 
 #cafe-message {
-  margin-top: 25px;
-  color: #f4d8ad;
+  margin-top: 20px;
+  color: var(--gold-light);
 }
+
+.favourites { background: var(--dark); }
 
 .empty-state {
   grid-column: 1/-1;
   text-align: center;
+  padding: 40px;
+  border: 1px dashed var(--line);
   color: var(--muted);
-  padding: 30px;
+  font-size: 13px;
 }
 
 footer {
-  padding: 50px 8%;
-  background: var(--brown);
-  color: #e8dccc;
+  background: #100c09;
+  padding: 55px 8%;
+  border-top: 1px solid var(--line);
   text-align: center;
 }
 
-footer .logo { color: var(--cream); }
+footer .logo { font-size: 28px; }
 
 footer p {
-  margin-top: 12px;
-  color: #bcae9f;
-  font-size: 12px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 13px;
+  line-height: 1.9;
+}
+
+.footer-line {
+  max-width: 600px;
+  height: 1px;
+  background: var(--line);
+  margin: 25px auto;
 }
 
 .modal {
   display: none;
   position: fixed;
+  z-index: 100;
   inset: 0;
-  background: rgba(28,19,15,.72);
-  z-index: 50;
   padding: 25px;
   overflow-y: auto;
+  background: rgba(0,0,0,.83);
+  backdrop-filter: blur(7px);
 }
 
 .modal-content {
   position: relative;
   max-width: 650px;
-  margin: 35px auto;
-  background: var(--cream);
-  border-radius: 15px;
+  margin: 30px auto;
+  background: var(--dark);
+  border: 1px solid var(--line);
   padding: 25px;
 }
 
 .modal-content img {
   width: 100%;
-  height: 270px;
+  height: 290px;
   object-fit: cover;
-  border-radius: 10px;
 }
 
 .modal-content h2 {
   font-family: 'Playfair Display',serif;
-  font-size: 35px;
-  font-weight: 500;
-  color: var(--mocha);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--gold);
   margin: 20px 0 10px;
 }
 
 .modal-content p {
   color: var(--muted);
-  line-height: 1.9;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 2;
 }
 
 .close {
   position: absolute;
-  right: 37px;
-  top: 32px;
+  top: 35px;
+  right: 35px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  background: var(--black);
+  color: var(--gold);
+  font-size: 22px;
   z-index: 2;
-  border: 0;
-  background: white;
-  color: var(--brown);
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  cursor: pointer;
-  font-size: 23px;
 }
 
 .story-page {
   display: none;
   min-height: 75vh;
-  padding: 70px 8%;
-  background: var(--beige);
+  padding: 75px 9%;
+  background: var(--dark);
 }
 
 .story-inner {
@@ -464,44 +519,65 @@ footer p {
   margin: auto;
 }
 
-.story-inner img {
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  border-radius: 13px;
-  margin: 30px 0;
-}
-
 .story-inner h2 {
   font-family: 'Playfair Display',serif;
-  font-size: clamp(40px,6vw,60px);
-  color: var(--mocha);
-  margin: 15px 0;
+  font-size: clamp(45px,7vw,70px);
+  font-weight: 400;
+  color: var(--gold);
+  margin: 20px 0;
+}
+
+.story-inner img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: cover;
+  margin: 25px 0;
 }
 
 .story-inner p {
-  font-size: 15px;
-  line-height: 2;
   color: var(--muted);
+  font-size: 14px;
+  line-height: 2.2;
+  white-space: pre-line;
 }
 
-@media(max-width:850px) {
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:900px) {
   nav { gap: 14px; }
-  nav a { font-size: 11px; }
-  .cards, .recipe-grid { grid-template-columns: repeat(2,1fr); }
+  nav a { font-size: 9px; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .recipe-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media(max-width:600px) {
-  header { height: auto; min-height: 70px; flex-wrap: wrap; padding: 17px 6%; }
-  .menu-button { display: block; }
-  nav { display: none; width: 100%; padding: 15px 0 5px; flex-wrap: wrap; }
+@media(max-width:620px) {
+  header { height: 72px; padding: 0 6%; }
+  .menu-toggle { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    padding: 25px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
+  }
   nav.show { display: flex; }
-  nav a { font-size: 12px; }
-  .hero { min-height: 570px; padding: 65px 7%; }
-  section { padding: 70px 6%; }
+  nav a { font-size: 11px; }
+  .hero { min-height: 620px; padding: 65px 7%; }
+  .hero-bottom { left: 7%; right: 7%; font-size: 7px; }
+  section { padding: 75px 6%; }
   .cards, .recipe-grid { grid-template-columns: 1fr; }
-  .card img { height: 240px; }
-  .quiz-box { padding: 25px 18px; }
+  .card-image img { height: 270px; }
+  .quiz-box { padding: 28px 18px; }
+  .modal-content { padding: 18px; }
+  .modal-content img { height: 220px; }
 }
 </style>
 </head>
@@ -509,14 +585,14 @@ footer p {
 <body>
 
 <header>
-  <a href="#home" class="logo">Chai <span>Culture.</span></a>
-  <button class="menu-button" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+  <a class="logo" href="#home">CHAI <span>CULTURE.</span></a>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
   <nav id="navigation">
     <a href="#home" onclick="closeMenu()">Home</a>
-    <a href="#explore" onclick="closeMenu()">Explore</a>
-    <a href="#recipes" onclick="closeMenu()">Recipes</a>
+    <a href="#explore" onclick="closeMenu()">Collection</a>
+    <a href="#recipes" onclick="closeMenu()">Journal</a>
     <a href="#quiz" onclick="closeMenu()">Quiz</a>
-    <a href="#cafe" onclick="closeMenu()">Café</a>
+    <a href="#cafe" onclick="closeMenu()">Experience</a>
     <a href="#favorites" onclick="closeMenu()">Favourites</a>
   </nav>
 </header>
@@ -525,84 +601,92 @@ footer p {
 
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow">A little cup of happiness</div>
-    <h1>Slow mornings.<br>Warm chai.<br>Sweet moments.</h1>
-    <p>A cosy little corner dedicated to India's favourite drink. Discover flavours, stories and the beautiful culture behind every cup.</p>
-    <a class="primary-btn" href="#explore">Discover Chai &nbsp; →</a>
+    <div class="eyebrow">The art of Indian chai</div>
+    <h1>A timeless ritual.<br><span>Reimagined.</span></h1>
+    <p>Discover a world where heritage meets elegance. An elevated journey into the flavours, stories and traditions of India's most loved cup.</p>
+    <a href="#explore" class="gold-btn">Explore the collection ↗</a>
+  </div>
+  <div class="hero-bottom">
+    <span>Tradition in every pour</span>
+    <span>Crafted with culture</span>
   </div>
 </section>
 
-<section id="explore">
-  <div class="section-heading">
-    <div class="eyebrow">A world of flavours</div>
-    <h2>Find Your Perfect Cup</h2>
-    <p>Every chai has a different mood. Which one feels like you?</p>
+<section class="collection" id="explore">
+  <div class="heading">
+    <div class="eyebrow">The signature collection</div>
+    <h2>Discover the Art of Chai.</h2>
+    <p>Three timeless expressions of flavour, warmth and Indian tradition.</p>
   </div>
   <div class="cards" id="chai-cards"></div>
 </section>
 
-<section class="about">
-  <div class="about-inner">
-    <div class="eyebrow">The little things matter</div>
-    <h2>More Than Just A Drink.</h2>
-    <p>Chai is a feeling. It is the sound of rain outside, conversations that last for hours, a familiar morning ritual and the comfort of being home. At Chai Culture, we celebrate the stories and traditions that make every cup special.</p>
-    <div class="about-decoration">☕ ✦ ♡</div>
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <div class="eyebrow">Our philosophy</div>
+    <h2>Some traditions are not meant to be changed.<br><span>Only celebrated.</span></h2>
+    <p>Chai has always been more than a drink. It is a familiar ritual, a moment of connection and a symbol of hospitality. We celebrate the heritage behind every cup while presenting it through a fresh, contemporary lens.</p>
   </div>
 </section>
 
-<section id="recipes">
-  <div class="section-heading">
-    <div class="eyebrow">A little kitchen magic</div>
-    <h2>From Our Chai Journal</h2>
-    <p>Three classic ideas for your next cosy chai moment.</p>
+<section class="recipes" id="recipes">
+  <div class="heading">
+    <div class="eyebrow">The culture journal</div>
+    <h2>The Chai Edit.</h2>
+    <p>A closer look at the flavours and ingredients behind our favourite cups.</p>
   </div>
   <div class="recipe-grid">
     <article class="recipe">
-      <span class="number">01 / THE CLASSIC</span>
+      <div class="number">01 — SIGNATURE BLEND</div>
       <h3>Masala Chai</h3>
-      <p>Black tea, milk, water, sugar and a fragrant blend of cardamom, cinnamon, ginger and cloves.</p>
+      <p>Black tea, milk, water, sugar and aromatic spices including cardamom, cinnamon, ginger and cloves.</p>
+      <button class="outline-btn" onclick="openModal('masala')">Discover blend ↗</button>
     </article>
     <article class="recipe">
-      <span class="number">02 / THE COMFORT</span>
+      <div class="number">02 — THE CLASSIC</div>
       <h3>Adrak Chai</h3>
-      <p>Black tea, milk, water, sugar and fresh ginger for a lively, warming flavour.</p>
+      <p>Black tea, milk, water, sugar and fresh ginger for a distinctive and comforting flavour.</p>
+      <button class="outline-btn" onclick="openModal('adrak')">Discover blend ↗</button>
     </article>
     <article class="recipe">
-      <span class="number">03 / THE ORIGINAL</span>
+      <div class="number">03 — THE ORIGINAL</div>
       <h3>Classic Chai</h3>
-      <p>A simple combination of tea, milk, water and sugar. Familiar, timeless and lovely.</p>
+      <p>A timeless combination of black tea, milk, water and sugar. Beautiful in its simplicity.</p>
+      <button class="outline-btn" onclick="openModal('classic')">Discover blend ↗</button>
     </article>
   </div>
 </section>
 
 <section class="quiz-section" id="quiz">
-  <div class="section-heading">
-    <div class="eyebrow">Let's find your chai personality</div>
-    <h2>A Little Chai Quiz</h2>
-    <p>Answer three fun questions and discover your chai match.</p>
+  <div class="heading">
+    <div class="eyebrow">A personal discovery</div>
+    <h2>Your Chai Personality.</h2>
+    <p>Three little questions. One lovely chai match.</p>
   </div>
   <div class="quiz-box">
-    <div class="eyebrow">YOUR CHAI PERSONALITY</div>
+    <div class="eyebrow">THE CHAI PERSONALITY TEST</div>
     <h3 id="quiz-question"></h3>
     <div id="quiz-options"></div>
     <p id="quiz-result"></p>
-    <button class="secondary-btn" onclick="restartQuiz()">↻ Start again</button>
+    <button class="outline-btn" onclick="restartQuiz()">↻ Take the quiz again</button>
   </div>
 </section>
 
 <section class="cafe" id="cafe">
-  <div class="eyebrow">Your virtual escape</div>
-  <h2>Welcome to Your Chai Corner.</h2>
-  <p>Imagine soft music, a rainy window, warm lighting and your favourite cup of chai. Take a little break from the busy world.</p>
-  <button class="primary-btn" onclick="cafeMessage()">Make it a chai moment ☕</button>
-  <p id="cafe-message"></p>
+  <div class="cafe-inner">
+    <div class="eyebrow">The private chai experience</div>
+    <h2>A Moment, Just for You.</h2>
+    <p>Leave the noise behind. Imagine your favourite cup, a beautiful setting and a moment that belongs entirely to you.</p>
+    <button class="gold-btn" onclick="cafeMessage()">Enter your chai moment ↗</button>
+    <p id="cafe-message"></p>
+  </div>
 </section>
 
-<section id="favorites">
-  <div class="section-heading">
-    <div class="eyebrow">Your personal collection</div>
-    <h2>Little Favourites</h2>
-    <p>Save the chai stories that make you smile.</p>
+<section class="favourites" id="favorites">
+  <div class="heading">
+    <div class="eyebrow">Your personal selection</div>
+    <h2>The Favourites List.</h2>
+    <p>A curated little collection of the chai stories you love.</p>
   </div>
   <div class="cards" id="favorite-cards"></div>
 </section>
@@ -611,29 +695,31 @@ footer p {
 
 <div class="modal" id="chai-modal" onclick="outsideClose(event)">
   <div class="modal-content">
-    <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
     <img id="modal-image" src="" alt="Chai">
-    <div class="eyebrow" style="margin-top:22px">A little story in every cup</div>
+    <div class="eyebrow" style="margin-top:25px">Discover the details</div>
     <h2 id="modal-title"></h2>
     <p id="modal-description"></p>
-    <button class="primary-btn" id="read-story">Read the full story →</button>
+    <button class="gold-btn" id="read-story">Read the full story ↗</button>
   </div>
 </div>
 
 <section class="story-page" id="story-page">
   <div class="story-inner">
-    <button class="secondary-btn" onclick="closeStory()">← Back to Chai Culture</button>
-    <div class="eyebrow" style="margin-top:40px">The Chai Journal</div>
+    <button class="outline-btn" onclick="closeStory()">← Back to collection</button>
+    <div class="eyebrow" style="margin-top:45px">From the Chai Culture journal</div>
     <h2 id="full-story-title"></h2>
     <img id="full-story-image" src="" alt="Chai story">
     <p id="full-story-text"></p>
-    <button class="primary-btn" onclick="closeStory()">Explore more chai →</button>
+    <button class="gold-btn" onclick="closeStory()">Discover more chai ↗</button>
   </div>
 </section>
 
 <footer>
-  <a href="#home" class="logo">Chai <span>Culture.</span></a>
-  <p>Made with warmth, tradition and a little love for chai.</p>
+  <a class="logo" href="#home">CHAI <span>CULTURE.</span></a>
+  <p>THE ART OF INDIAN CHAI</p>
+  <div class="footer-line"></div>
+  <p>A celebration of tradition, culture and the little moments in between.</p>
   <p>© 2026 Chai Culture. All rights reserved.</p>
 </footer>
 
@@ -643,44 +729,50 @@ const chaiData = [
     id: "masala",
     name: "Masala Chai",
     image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1000&q=85",
-    short: "A fragrant blend of tea, milk and beautiful Indian spices.",
-    story: "Masala chai is a much-loved Indian tea known for its rich flavour and fragrant spices. Cardamom, cinnamon, ginger and cloves create a beautiful aroma when combined with tea and milk. Across India, different families have their own favourite combinations and ways of preparing it. It is often enjoyed with friends, during family conversations and on peaceful mornings. More than a recipe, masala chai is a little tradition that brings people together."
+    description: "A fragrant expression of Indian tea, brought together with aromatic spices and a rich, comforting character.",
+    story: "THE SIGNATURE BLEND\n\nMasala chai is a much-loved expression of Indian tea culture. Its distinctive character comes from combining black tea with milk and a blend of aromatic spices.\n\nCardamom, cinnamon, ginger and cloves each contribute their own fragrance and flavour. Across India, households have their own preferred combinations, making every cup a little different.\n\nOften shared over conversations, family gatherings and peaceful mornings, masala chai is more than a recipe. It is a tradition that brings people together."
   },
   {
     id: "adrak",
     name: "Adrak Chai",
     image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=85",
-    short: "A cosy classic with the distinctive flavour of fresh ginger.",
-    story: "Adrak chai is all about the distinctive flavour of ginger. Fresh ginger gives this tea its lively aroma and warm, memorable taste. It is a familiar favourite in many Indian homes and tea stalls. Some enjoy it with breakfast, while others love it during a rainy afternoon. Its simple ingredients and comforting character make it a special part of everyday chai culture."
+    description: "A distinctive cup celebrating the lively aroma and unmistakable character of fresh ginger.",
+    story: "THE GINGER CLASSIC\n\nAdrak chai is celebrated for the distinctive flavour of fresh ginger. Its lively aroma and characteristic taste make it a favourite across many Indian homes.\n\nCombined with tea, milk and a little sweetness, ginger brings a special personality to this familiar cup.\n\nWhether enjoyed during a rainy afternoon or alongside a favourite breakfast, adrak chai has a character all its own."
   },
   {
     id: "classic",
     name: "Classic Chai",
     image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=1000&q=85",
-    short: "Simple, timeless and full of familiar everyday comfort.",
-    story: "Classic chai celebrates simplicity. Tea, milk, water and a little sweetness come together to create a familiar and timeless cup. It is part of everyday routines in countless homes. It can be enjoyed during a quiet morning, a break between activities or while catching up with someone special. Sometimes the simplest things become the most memorable."
+    description: "An understated favourite. A timeless blend that celebrates the beauty of simplicity.",
+    story: "THE TIMELESS ORIGINAL\n\nClassic chai celebrates simplicity. Tea, milk, water and a little sweetness come together to create a familiar and timeless cup.\n\nIt is part of everyday routines in countless Indian homes. It can be enjoyed during a quiet morning, a break between activities or while catching up with someone special.\n\nSometimes the simplest things become the most memorable. Classic chai is a lovely reminder of that."
   }
 ];
 
 let favorites = [];
+
 try {
-  favorites = JSON.parse(localStorage.getItem("chaiCultureFavorites") || "[]");
-  if (!Array.isArray(favorites)) favorites = [];
+  const stored = JSON.parse(localStorage.getItem("chaiCultureLuxuryFavorites") || "[]");
+  if (Array.isArray(stored)) {
+    favorites = stored.filter(id => chaiData.some(chai => chai.id === id));
+  }
 } catch (error) {
   favorites = [];
 }
 
 function renderCards() {
   document.getElementById("chai-cards").innerHTML =
-    chaiData.map(chai => `
+    chaiData.map((chai, index) => `
       <article class="card">
-        <img src="${chai.image}" alt="${chai.name}">
+        <div class="card-image">
+          <img src="${chai.image}" alt="${chai.name}" loading="lazy">
+        </div>
         <div class="card-content">
+          <div class="card-number">0${index + 1} / THE COLLECTION</div>
           <h3>${chai.name}</h3>
-          <p>${chai.short}</p>
+          <p>${chai.description}</p>
           <div class="card-actions">
-            <button class="secondary-btn" onclick="openModal('${chai.id}')">Explore story →</button>
-            <button class="secondary-btn" onclick="toggleFavorite('${chai.id}')">♡ Save</button>
+            <button class="text-link" onclick="openModal('${chai.id}')">Discover story ↗</button>
+            <button class="text-link" onclick="toggleFavorite('${chai.id}')">♡ Save</button>
           </div>
         </div>
       </article>
@@ -693,7 +785,7 @@ function openModal(id) {
 
   document.getElementById("modal-image").src = chai.image;
   document.getElementById("modal-title").textContent = chai.name;
-  document.getElementById("modal-description").textContent = chai.short;
+  document.getElementById("modal-description").textContent = chai.description;
   document.getElementById("read-story").onclick = () => openStory(id);
   document.getElementById("chai-modal").style.display = "block";
   document.body.style.overflow = "hidden";
@@ -734,7 +826,12 @@ function toggleFavorite(id) {
     favorites.push(id);
   }
 
-  localStorage.setItem("chaiCultureFavorites", JSON.stringify(favorites));
+  try {
+    localStorage.setItem("chaiCultureLuxuryFavorites", JSON.stringify(favorites));
+  } catch (error) {
+    console.warn("Favourites could not be saved in this browser.");
+  }
+
   renderFavorites();
 }
 
@@ -743,19 +840,22 @@ function renderFavorites() {
   const saved = chaiData.filter(chai => favorites.includes(chai.id));
 
   if (!saved.length) {
-    container.innerHTML = '<div class="empty-state">Your favourite collection is waiting for its first cup. ♡</div>';
+    container.innerHTML = '<div class="empty-state">Your collection awaits its first selection. ♡</div>';
     return;
   }
 
   container.innerHTML = saved.map(chai => `
     <article class="card">
-      <img src="${chai.image}" alt="${chai.name}">
+      <div class="card-image">
+        <img src="${chai.image}" alt="${chai.name}" loading="lazy">
+      </div>
       <div class="card-content">
+        <div class="card-number">YOUR SELECTION</div>
         <h3>${chai.name}</h3>
-        <p>${chai.short}</p>
+        <p>${chai.description}</p>
         <div class="card-actions">
-          <button class="secondary-btn" onclick="openModal('${chai.id}')">Discover →</button>
-          <button class="secondary-btn" onclick="toggleFavorite('${chai.id}')">Remove ♡</button>
+          <button class="text-link" onclick="openModal('${chai.id}')">Discover ↗</button>
+          <button class="text-link" onclick="toggleFavorite('${chai.id}')">Remove ♡</button>
         </div>
       </div>
     </article>
@@ -764,27 +864,27 @@ function renderFavorites() {
 
 const questions = [
   {
-    question: "What is your ideal kind of day?",
+    question: "What does your perfect day look like?",
     options: [
-      ["A fun day full of conversations", "masala"],
-      ["A rainy day with a cosy playlist", "adrak"],
-      ["A peaceful and simple day", "classic"]
+      ["A lively day full of conversations", "masala"],
+      ["A cosy afternoon with a little rain", "adrak"],
+      ["A peaceful day with simple pleasures", "classic"]
     ]
   },
   {
-    question: "Choose your favourite vibe:",
+    question: "Which flavour describes your personality?",
     options: [
-      ["Warm, rich and full of character", "masala"],
-      ["Fresh, bold and lively", "adrak"],
-      ["Soft, simple and timeless", "classic"]
+      ["Rich, layered and expressive", "masala"],
+      ["Bold, lively and distinctive", "adrak"],
+      ["Understated, calm and timeless", "classic"]
     ]
   },
   {
-    question: "Pick your perfect chai moment:",
+    question: "Choose your ideal chai setting:",
     options: [
-      ["Sharing snacks with friends", "masala"],
-      ["Watching the rain from a window", "adrak"],
-      ["Enjoying a quiet morning", "classic"]
+      ["A beautiful gathering with friends", "masala"],
+      ["A quiet corner beside the window", "adrak"],
+      ["A slow and peaceful morning", "classic"]
     ]
   }
 ];
@@ -794,7 +894,6 @@ let scores = { masala: 0, adrak: 0, classic: 0 };
 
 function showQuestion() {
   const question = questions[quizIndex];
-
   document.getElementById("quiz-question").textContent = question.question;
   document.getElementById("quiz-result").textContent = "";
 
@@ -813,15 +912,15 @@ function answerQuiz(answer) {
     return;
   }
 
-  const highest = Math.max(...Object.values(scores));
-  const winners = Object.keys(scores).filter(key => scores[key] === highest);
-  const winner = winners[Math.floor(Math.random() * winners.length)];
+  const maxScore = Math.max(...Object.values(scores));
+  const winners = Object.keys(scores).filter(key => scores[key] === maxScore);
+  const winner = winners[0];
   const chai = chaiData.find(item => item.id === winner);
 
-  document.getElementById("quiz-question").textContent = "Your chai personality is...";
+  document.getElementById("quiz-question").textContent = "Your signature chai is...";
   document.getElementById("quiz-options").innerHTML = "";
   document.getElementById("quiz-result").textContent =
-    "☕ " + chai.name + " — " + chai.short;
+    chai.name + " — " + chai.description;
 }
 
 function restartQuiz() {
@@ -832,7 +931,7 @@ function restartQuiz() {
 
 function cafeMessage() {
   document.getElementById("cafe-message").textContent =
-    "Your little chai moment is here. Take a breath, slow down and enjoy the moment. ☕ ♡";
+    "Your moment has arrived. A little calm, a little warmth and a cup of chai. ☕";
 }
 
 function toggleMenu() {
@@ -842,6 +941,10 @@ function toggleMenu() {
 function closeMenu() {
   document.getElementById("navigation").classList.remove("show");
 }
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
 
 renderCards();
 renderFavorites();
